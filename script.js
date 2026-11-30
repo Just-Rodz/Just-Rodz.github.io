@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: "JR-01",
       title: "SURREAL FROG // METAMORPHOSIS",
-      file: "1.frog (1).png",
+      file: "images/frog.png",
       category: "COMPOSITING / TEXTURE",
       size: "5.48 MB",
       format: "PNG (Lossless)",
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: "JR-02",
       title: "AQUATIC LIFE // BIOLUMINESCENCE",
-      file: "2. fish.png",
+      file: "images/fish.png",
       category: "COLOR GRADING / LUMINESCENCE",
       size: "948 KB",
       format: "PNG (Lossless)",
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: "JR-03",
       title: "SILHOUETTE // MONOCHROME FORM",
-      file: "3. figure.png",
+      file: "images/figure.png",
       category: "CHIAROSCURO / FORM",
       size: "840 KB",
       format: "PNG (Lossless)",
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: "JR-04",
       title: "HECTOR // ENTITY SPECIMEN",
-      file: "4. hector.png",
+      file: "images/hector.png",
       category: "CHARACTER / SCULPTING",
       size: "8.05 MB",
       format: "PNG (Lossless)",
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: "JR-05",
       title: "CANDLE // OBLIVION RADIANCE",
-      file: "5. candle.png",
+      file: "images/candle.png",
       category: "ATMOSPHERE / VOLUMETRIC",
       size: "7.42 MB",
       format: "PNG (Lossless)",
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: "JR-06",
       title: "ACRO // TEMPORAL VELOCITY",
-      file: "6. acro.png",
+      file: "images/acro.png",
       category: "MOTION / COMPOSITING",
       size: "7.53 MB",
       format: "PNG (Lossless)",
@@ -237,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalMetaChecksum = document.getElementById('modalMetaChecksum');
   const modalDesc = document.getElementById('modalDesc');
   const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+  const modalViewFullBtn = document.getElementById('modalViewFullBtn');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
   const modalPrevBtn = document.getElementById('modalPrevBtn');
   const modalNextBtn = document.getElementById('modalNextBtn');
@@ -248,6 +249,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const item = ARCHIVE_ITEMS[currentItemIndex];
 
     if (modalImg) {
+      modalImg.onerror = () => {
+        const rawName = item.file.replace('images/', '');
+        if (!modalImg.dataset.retried) {
+          modalImg.dataset.retried = '1';
+          modalImg.src = rawName;
+        }
+      };
+      modalImg.dataset.retried = '';
       modalImg.src = item.file;
       modalImg.alt = item.title;
     }
@@ -262,7 +271,11 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (modalDownloadBtn) {
       modalDownloadBtn.href = item.file;
-      modalDownloadBtn.setAttribute('download', item.file);
+      modalDownloadBtn.setAttribute('download', item.file.replace('images/', ''));
+    }
+
+    if (modalViewFullBtn) {
+      modalViewFullBtn.href = item.file;
     }
 
     modal.classList.add('active');
