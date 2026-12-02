@@ -1,8 +1,6 @@
-# JUST-RODZ // THIRD WORLDS ARCHIVE ⚡
+# JUST-RODZ // ARCHIVE
 
-Digital media archive, creative computational art showcase, and brutalist web portfolio for **[Just-Rodz](https://github.com/Just-Rodz)**.
-
-Designed with an aesthetic directly inspired by **[thirdworlds.net](https://thirdworlds.net/)** (the official web vault and vanity imprint for Death Grips).
+Digital media archive, for **[Just-Rodz](https://github.com/Just-Rodz)**.
 
 🌐 **Target GitHub Pages URL**: `https://just-rodz.github.io`  
 🔗 **GitHub Profile**: [github.com/Just-Rodz](https://github.com/Just-Rodz)
@@ -12,7 +10,7 @@ Designed with an aesthetic directly inspired by **[thirdworlds.net](https://thir
 ## 👁️ Visual & Aesthetic Philosophy (Third Worlds DNA)
 
 1. **Digital Brutalism & Raw Utility**:
-   - **Absolute Pitch Black (`#000000`)**: Deep void background eliminating all corporate gradients, rounded cards, and blurred drop shadows.
+   - **Absolute Pitch Black (`#22162B`)**: Deep void background eliminating all corporate gradients, rounded cards, and blurred drop shadows.
    - **Monospaced System Hierarchy**: System and web-safe monospaced fonts (`Courier New`, `Monaco`, `monospace`) with deliberate wide character tracking (`letter-spacing: 0.18em`).
    - **Zero Border-Radius**: Crisp, sharp, 90-degree angular borders (`border: 1px solid #1e1e1e` / `#ffffff`) across all cards, containers, buttons, and tables.
    - **Inverted Hover Reactions**: High-contrast instant inverted states (`background: #ffffff; color: #000000;`) for immediate tactile tactile feedback.
